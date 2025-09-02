@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Борис Пыльцын — QA Engineer</title>
+  <meta name="description" content="QA Engineer. Тестирование мобильных и веб‑приложений. Лаконичная визитка с контактами, стеком и проектами." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #121418;
+      --text: #e6e7e9;
+      --muted: #a4a8b3;
+      --accent: #6ee7b7; /* mint */
+      --accent-2: #60a5fa; /* blue */
+      --border: #1c2027;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    [data-theme="light"]{
+      --bg:#f7f8fb;--card:#ffffff;--text:#0f1115;--muted:#5b6070;--accent:#047857;--accent-2:#1d4ed8;--border:#e9eef5;--shadow:0 8px 24px rgba(14,42,71,.08)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans",sans-serif}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+    .theme{appearance:none;border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
+    .hero{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;margin:24px 0 32px}
+    .avatar{width:120px;height:120px;border-radius:50%;border:2px solid var(--border);background:
+      radial-gradient(120px 120px at 100% 0, rgba(96,165,250,.15), transparent 40%),
+      radial-gradient(120px 120px at 0 100%, rgba(110,231,183,.15), transparent 40%),
+      url('https://github.com/piltsinqa.png') center/cover no-repeat;box-shadow:var(--shadow)}
+    .title{font-size:32px;line-height:1.2;margin:0 0 4px;font-weight:800}
+    .subtitle{margin:0 0 14px;color:var(--muted);font-weight:600}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--text);text-decoration:none;transition:transform .06s ease, border-color .2s ease, background .2s ease;box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(110,231,183,.45)}
+    .btn.primary{background:linear-gradient(135deg, rgba(110,231,183,.15), rgba(96,165,250,.15));border-color:rgba(110,231,183,.35)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 12px;font-size:18px;letter-spacing:.2px}
+    .about p{margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:10px}
+    .tag{padding:8px 12px;border:1px dashed var(--border);border-radius:999px;color:var(--muted);font-size:14px}
+    .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .stack .group{border:1px solid var(--border);border-radius:12px;padding:12px}
+    .group h4{margin:0 0 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .group .items{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.28);padding:8px 10px;border-radius:10px;font-size:14px}
+    .chip.alt{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.28)}
+    .projects .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .project{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(110,231,183,.05), rgba(96,165,250,.05));min-height:150px}
+    .project a{color:var(--text);text-decoration:none}
+    .meta{display:flex;gap:10px;color:var(--muted);font-size:12px}
+    .contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .contact{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}
+    footer{margin:32px 0 8px;color:var(--muted);font-size:13px;text-align:center}
+    hr.sep{border:none;height:1px;background:linear-gradient(90deg, transparent, var(--border), transparent);margin:24px 0}
+    @media (max-width:900px){
+      .projects .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:640px){
+      .hero{grid-template-columns:1fr;gap:14px;text-align:center}
+      .avatar{margin:0 auto}
+      .stack{grid-template-columns:1fr}
+      .projects .list{grid-template-columns:1fr}
+      .contacts{grid-template-columns:1fr}
+      .cta{justify-content:center}
+    }
+    /* subtle animated underline */
+    .underline{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Навигация">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c-3.314 0-6 1.343-6 3v1h12v-1c0-1.657-2.686-3-6-3Z" fill="currentColor" opacity=".8"/></svg>
+        <strong>Борис Пыльцын</strong>
+      </div>
+      <button class="theme" id="themeToggle" title="Переключить тему">Тема: <span id="themeLabel">Тёмная</span></button>
+    </nav>
+
+    <section class="hero">
+      <div class="avatar" role="img" aria-label="Аватар"></div>
+      <div>
+        <h1 class="title">QA Engineer</h1>
+        <p class="subtitle">Тестирование мобильных и веб‑приложений • Акцент на практику, прозрачность и скорость обратной связи</p>
+        <div class="cta">
+          <a class="btn primary" href="https://t.me/Boris_kld" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.15 13.6l-.14 3.9c.2 0 .28-.09.38-.2l1.82-1.74 3.77 2.77c.69.38 1.18.18 1.37-.64l2.48-11.65v-.01c.22-1.02-.37-1.41-1.04-1.16L3.2 9.6c-1 .39-.99.95-.17 1.2l4.34 1.35 10.08-6.36c.47-.3.89-.14.54.16L9.15 13.6Z"/></svg>
+            Телеграм
+          </a>
+          <a class="btn" href="mailto:borispyltsyn@yandex.ru">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25L22 6.4V6a2 2 0 0 0-2-2Zm2 5.2-7.92 4.95a3 3 0 0 1-3.16 0L3 9.2V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.2Z"/></svg>
+            Почта
+          </a>
+          <a class="btn" href="https://github.com/piltsinqa" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.4c.6.12.82-.26.82-.57v-2.2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.42-1.35-1.8-1.35-1.8-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.08 1.86 2.83 1.32 3.52 1 .11-.79.42-1.32.77-1.62-2.67-.31-5.47-1.34-5.47-5.95 0-1.32.47-2.4 1.24-3.25-.13-.31-.54-1.56.12-3.26 0 0 1.01-.32 3.3 1.24a11.5 11.5 0 0 1 6 0c2.29-1.56 3.3-1.24 3.3-1.24.66 1.7.25 2.95.12 3.26.77.85 1.24 1.93 1.24 3.25 0 4.62-2.8 5.64-5.47 5.95.43.37.81 1.1.81 2.23v3.31c0 .31.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 14H9v-2h6v2Zm0-4H9v-2h6v2Z"/></svg>
+            Резюме (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card about" aria-labelledby="about">
+        <h3 id="about">Немного обо мне</h3>
+        <p>Занимаюсь ручным тестированием мобильных и веб‑сервисов, постепенно осваиваю автоматизацию (Python + Pytest + Playwright/Selenium). Люблю аккуратно фиксировать артефакты: тест‑кейсы, баг‑репорты, чек‑листы, отчёты. Важны скорость обратной связи и прозрачная коммуникация с командой.</p>
+      </section>
+
+      <section class="card" aria-labelledby="stack">
+        <h3 id="stack">Навыки и инструменты</h3>
+        <div class="stack">
+          <div class="group">
+            <h4>Тест‑менеджмент</h4>
+            <div class="items">
+              <span class="chip">Qase</span>
+              <span class="chip">TestRail</span>
+              <span class="chip">Test IT</span>
+              <span class="chip">Jira</span>
+              <span class="chip">YouTrack</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Логи и монитринг</h4>
+            <div class="items">
+              <span class="chip alt">Kibana</span>
+              <span class="chip alt">Sentry</span>
+              <span class="chip alt">Jaeger</span>
+              <span class="chip alt">Grafana</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>API и инспекция</h4>
+            <div class="items">
+              <span class="chip">Postman</span>
+              <span class="chip">Swagger</span>
+              <span class="chip">Charles</span>
+              <span class="chip">Chrome DevTools</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Данные</h4>
+            <div class="items">
+              <span class="chip alt">DBeaver</span>
+              <span class="chip alt">Metabase</span>
+              <span class="chip alt">SQL (базовый)</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Автоматизация</h4>
+            <div class="items">
+              <span class="chip">Python</span>
+              <span class="chip">Pytest</span>
+              <span class="chip">Playwright</span>
+              <span class="chip">Selenium</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Мобилки</h4>
+            <div class="items">
+              <span class="chip alt">Android Studio</span>
+              <span class="chip alt">Xcode</span>
+              <span class="chip alt">ADB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card projects" aria-labelledby="projects">
+        <h3 id="projects">Последние проекты</h3>
+        <div class="list" id="repoList">
+          <!-- Репозитории GitHub подгрузятся здесь -->
+        </div>
+        <p style="margin-top:10px;color:var(--muted);font-size:14px">Автоподбор берёт последние публичные репозитории с GitHub <span class="underline">piltsinqa</span>. Можно заменить логин в коде.</p>
+      </section>
+
+      <section class="card" aria-labelledby="contacts">
+        <h3 id="contacts">Контакты</h3>
+        <div class="contacts">
+          <a class="contact" href="https://t.me/Boris_kld" target="_blank" rel="noopener" aria-label="Телеграм">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.15 13.6l-.14 3.9c.2 0 .28-.09.38-.2l1.82-1.74 3.77 2.77c.69.38 1.18.18 1.37-.64l2.48-11.65v-.01c.22-1.02-.37-1.41-1.04-1.16L3.2 9.6c-1 .39-.99.95-.17 1.2l4.34 1.35 10.08-6.36c.47-.3.89-.14.54.16L9.15 13.6Z"/></svg>
+            <span>@Boris_kld</span>
+          </a>
+          <a class="contact" href="mailto:borispyltsyn@yandex.ru" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25L22 6.4V6a2 2 0 0 0-2-2Zm2 5.2-7.92 4.95a3 3 0 0 1-3.16 0L3 9.2V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.2Z"/></svg>
+            <span>borispyltsyn@yandex.ru</span>
+          </a>
+          <a class="contact" href="tel:+79202794326" aria-label="Телефон">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.72 11.72 0 0 0 3.68.59 1 1 0 0 1 1 1v3.68a1 1 0 0 1-1 1C10.64 22 2 13.36 2 3a1 1 0 0 1 1-1h3.68a1 1 0 0 1 1 1c0 1.27.2 2.52.59 3.68a1 1 0 0 1-.24 1.02l-2.41 2.09Z"/></svg>
+            <span>+7 920 279‑43‑26</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <hr class="sep"/>
+    <footer>© <span id="year"></span> Борис Пыльцын · Сделано с заботой о UX</footer>
+  </div>
+
+  <script>
+    // ===== Theme toggle =====
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    label.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? 'Светлая' : 'Тёмная';
+    toggle.addEventListener('click', () => {
+      const now = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', now);
+      localStorage.setItem('theme', now);
+      label.textContent = now === 'light' ? 'Светлая' : 'Тёмная';
+    });
+
+    // ===== Year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Load repos from GitHub =====
+    async function loadRepos(){
+      const who = 'piltsinqa'; // Замените логин при необходимости
+      const list = document.getElementById('repoList');
+      const skel = Array.from({length:6}).map(()=>{
+        const s = document.createElement('div');
+        s.className = 'project';
+        s.innerHTML = '<div style="height:16px;background:rgba(255,255,255,.06);border-radius:6px;width:80%"></div>'+
+                      '<div style="height:12px;background:rgba(255,255,255,.04);border-radius:6px;width:60%"></div>';
+        return s;
+      });
+      skel.forEach(el=>list.appendChild(el));
+      try{
+        const res = await fetch(`https://api.github.com/users/${who}/repos?sort=updated&per_page=6`);
+        if(!res.ok) throw new Error('GitHub API error');
+        const data = await res.json();
+        list.innerHTML = '';
+        data.forEach(r=>{
+          const card = document.createElement('article');
+          card.className = 'project';
+          card.innerHTML = `
+            <a href="${r.html_url}" target="_blank" rel="noopener"><strong>${r.name}</strong></a>
+            <div class="meta">
+              <span>★ ${r.stargazers_count}</span>
+              ${r.language ? `<span>${r.language}</span>` : ''}
+              <span>upd: ${new Date(r.updated_at).toLocaleDateString('ru-RU')}</span>
+            </div>
+            <p style="margin:0;color:var(--muted);font-size:14px">${r.description ? r.description : 'Без описания'}</p>
+          `;
+          list.appendChild(card);
+        });
+        if(data.length === 0){
+          list.innerHTML = '<p style="color:var(--muted)">Нет публичных репозиториев для отображения.</p>'
+        }
+      }catch(err){
+        list.innerHTML = '<p style="color:var(--muted)">Не удалось загрузить проекты с GitHub. Проверьте сеть или логин.</p>'
+      }
+    }
+    loadRepos();
+  </script>
+
+  <!-- Структурированные данные -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Борис Пыльцын",
+    "jobTitle": "QA Engineer",
+    "url": "https://piltsinqa.github.io/",
+    "sameAs": [
+      "https://github.com/piltsinqa",
+      "https://t.me/Boris_kld"
+    ],
+    "email": "mailto:borispyltsyn@yandex.ru",
+    "telephone": "+7-920-279-43-26"
+  }
+  </script>
+</body>
+</html>
